@@ -47,7 +47,7 @@ const AppNavigator = () => {
                 <Searchbar
                   value={city}
                   onSubmitEditing={() =>
-                    city !== "" && city.length > 3
+                    city.trim().length > 1
                       ? dispatch(fetchWeatherData(city))
                       : null
                   }

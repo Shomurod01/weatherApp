@@ -9,6 +9,7 @@ import { Provider as PaperProvider } from "react-native-paper";
 import { ThemeProvider, useTheme } from "./ThemeContext";
 import { Provider } from "react-redux";
 import { store } from "./store";
+import WebPhoneFrame from "./components/WebPhoneFrame";
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -51,20 +52,22 @@ const App: React.FC = () => {
   }
 
   return (
-    <GestureHandlerRootView
-      style={styles.container}
-      onLayout={onLayoutRootView}
-    >
-      <SafeAreaProvider>
-        <ThemeProvider>
-          <PaperProviderWrapper>
-            <Provider store={store}>
-              <AppNavigator />
-            </Provider>
-          </PaperProviderWrapper>
-        </ThemeProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <WebPhoneFrame>
+      <GestureHandlerRootView
+        style={styles.container}
+        onLayout={onLayoutRootView}
+      >
+        <SafeAreaProvider>
+          <ThemeProvider>
+            <PaperProviderWrapper>
+              <Provider store={store}>
+                <AppNavigator />
+              </Provider>
+            </PaperProviderWrapper>
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </WebPhoneFrame>
   );
 };
 
