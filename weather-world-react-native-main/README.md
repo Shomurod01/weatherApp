@@ -95,7 +95,8 @@ Weather World allows users to search for weather updates by city name and view r
    yarn install
    ```
 
-3. Create a `.env` file in the root and add your WeatherAPI key:
+3. Optional: create a `.env` file in the root and add your WeatherAPI key. Without one, the app uses
+   [Open-Meteo](https://open-meteo.com/), which needs no key:
 
    ```
    WEATHER_API_KEY=your_api_key_here
@@ -118,7 +119,13 @@ Weather World allows users to search for weather updates by city name and view r
      yarn ios
      ```
 
-6. To build with EAS:
+6. To build the web version into `dist/`:
+
+   ```bash
+   yarn build:web
+   ```
+
+7. To build with EAS:
 
    ```bash
    eas build --platform android

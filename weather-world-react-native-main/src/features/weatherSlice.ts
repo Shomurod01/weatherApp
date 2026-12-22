@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import { endPoints } from "../constants/endPoints";
 import Constants from "expo-constants"; // Import expo-constants
+import { fetchOpenMeteoWeather } from "./openMeteo";
 
 // Define the shape of the weather data
 export interface Condition {
@@ -65,16 +66,16 @@ export interface ForecastDay {
     cloud: number;
     feelslike_c: number;
     feelslike_f: number;
-    windchill_c: number;
-    windchill_f: number;
-    heatindex_c: number;
-    heatindex_f: number;
-    dewpoint_c: number;
-    dewpoint_f: number;
-    will_it_rain: number;
+    windchill_c?: number;
+    windchill_f?: number;
+    heatindex_c?: number;
+    heatindex_f?: number;
+    dewpoint_c?: number;
+    dewpoint_f?: number;
+    will_it_rain?: number;
     chance_of_rain: number;
-    will_it_snow: number;
-    chance_of_snow: number;
+    will_it_snow?: number;
+    chance_of_snow?: number;
     vis_km: number;
     gust_kph: number;
     uv: number;
@@ -119,13 +120,12 @@ const apiKey = Constants.expoConfig?.extra?.weatherApiKey;
 export const fetchWeatherData = createAsyncThunk(
   "weather/fetchWeatherData",
   async (city: string, { rejectWithValue }) => {
-    if (!apiKey) {
-      return rejectWithValue(
-        "API key is missing. Please configure your key on weatherapi.com and add it to your environment file."
-      );
-    }
-
     try {
+      // without a WeatherAPI key the app uses Open-Meteo, which needs none
+      if (!apiKey) {
+        return await fetchOpenMeteoWeather(city);
+      }
+
       const response = await axios.get(`${baseUrl}/v1/forecast.json`, {
         params: {
           key: apiKey,
